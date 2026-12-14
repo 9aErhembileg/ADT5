@@ -1,48 +1,64 @@
-# You can remove 'pass' if you written code in the function
-# Each node is a list: [Data, Pointer]. A pointer of -1 means "points to nothing".
-
-# Exercise 1
 LinkedList = []
+for x in range(6):
+    LinkedList.append([-1, x + 1])
+LinkedList[5][1] = -1
 FirstNode = -1
 FirstEmpty = 0
-# Write code here to fill LinkedList with 6 nodes (see README)
-
 
 def IsEmpty():
-    # Write your code here
-    pass
-
+    return FirstNode == -1
 
 def IsFull():
-    # Write your code here
-    pass
+    return FirstEmpty == -1
 
+def OutputLinkedList():
+    global LinkedList, FirstNode
+    CurrentPointer = FirstNode
+    while CurrentPointer != -1:
+        print(LinkedList[CurrentPointer][0], end=" ")
+        CurrentPointer = LinkedList[CurrentPointer][1]
+    print()
 
-# Exercise 2
-def Traverse():
-    # Write your code here
-    pass
-
-
-# Exercise 3
 def Search(Data):
-    # Write your code here
-    pass
-
+    CurrentPointer = FirstNode
+    while CurrentPointer != -1:
+        if LinkedList[CurrentPointer][0] == Data:
+            return CurrentPointer
+        CurrentPointer = LinkedList[CurrentPointer][1]
+    return -1
 
 def CountNodes():
-    # Write your code here
-    pass
+    Count = 0
+    CurrentPointer = FirstNode
+    while CurrentPointer != -1:
+        Count = Count + 1
+        CurrentPointer = LinkedList[CurrentPointer][1]
+    return Count
 
-
-# Exercise 4
 def InsertFront(Data):
-    # Write your code here
-    pass
+    global FirstNode, FirstEmpty
+    if FirstEmpty == -1:
+        return False
+    NewNode = FirstEmpty
+    FirstEmpty = LinkedList[NewNode][1]      
+    LinkedList[NewNode][0] = Data
+    LinkedList[NewNode][1] = FirstNode
+    FirstNode = NewNode
+    return True
 
-
-# Exercise 5
 def InsertEnd(Data):
-    # Write your code here
-    pass
-
+    global FirstNode, FirstEmpty
+    if FirstEmpty == -1:
+        return False
+    NewNode = FirstEmpty
+    FirstEmpty = LinkedList[NewNode][1]
+    LinkedList[NewNode][0] = Data
+    LinkedList[NewNode][1] = -1              
+    if FirstNode == -1:                     
+        FirstNode = NewNode
+    else:
+        CurrentPointer = FirstNode
+        while LinkedList[CurrentPointer][1] != -1:  
+            CurrentPointer = LinkedList[CurrentPointer][1]
+        LinkedList[CurrentPointer][1] = NewNode
+    return True
