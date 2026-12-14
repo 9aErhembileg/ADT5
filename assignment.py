@@ -11,6 +11,14 @@ def IsEmpty():
 def IsFull():
     return FirstEmpty == -1
 
+def Traverse():
+    Result = []
+    CurrentPointer = FirstNode
+    while CurrentPointer != -1:
+        Result.append(LinkedList[CurrentPointer][0])
+        CurrentPointer = LinkedList[CurrentPointer][1]
+    return Result
+
 def OutputLinkedList():
     global LinkedList, FirstNode
     CurrentPointer = FirstNode
